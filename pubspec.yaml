@@ -1,0 +1,143 @@
+name: sante_afrique
+description: Plateforme de e-santé innovante pour l'Afrique
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ========== INTERNATIONALISATION ==========
+  flutter_localizations:
+    sdk: flutter
+  intl: any  # Utilise la version du SDK Flutter (0.20.2)
+  easy_localization: ^3.0.7
+
+  # ========== FIREBASE (FULL SUITE) ==========
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.4
+  firebase_messaging: ^15.1.3
+  firebase_analytics: ^11.3.3
+  firebase_crashlytics: ^4.1.3
+  firebase_performance: ^0.10.0+7
+  firebase_remote_config: ^5.1.3
+  firebase_dynamic_links: ^6.0.8
+  flutter_local_notifications: ^17.2.3
+
+  # ========== AUTHENTIFICATION ==========
+  google_sign_in: ^6.2.1
+  sign_in_with_apple: ^6.1.2
+  flutter_facebook_auth: ^7.1.1
+
+  # ========== BASE DE DONNÉES ==========
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+
+  # ========== SÉCURITÉ ==========
+  flutter_secure_storage: ^9.2.2
+  permission_handler: ^11.3.1
+  crypto: ^3.0.5
+
+  # ========== API & NETWORK ==========
+  dio: ^5.7.0
+  dio_cache_interceptor: ^3.5.0
+  pretty_dio_logger: ^1.4.0
+  retrofit: ^4.4.1
+  http: ^1.2.1
+  web_socket_channel: ^3.0.1
+
+  # ========== STATE MANAGEMENT ==========
+  riverpod: ^2.5.1
+  flutter_riverpod: ^2.5.1
+  equatable: ^2.0.5
+
+  # ========== UI & NAVIGATION ==========
+  google_fonts: ^6.2.1
+  lottie: ^3.1.2
+  flutter_animate: ^4.5.0
+  go_router: ^14.2.7
+  iconsax: ^0.0.8
+  skeletonizer: ^2.0.0  # CORRIGÉ: Compatible Flutter 3.38+
+  shimmer: ^3.0.0
+  glassmorphism: ^3.0.0
+  fl_chart: ^0.69.0  # Charts gratuit et performant
+
+  # ========== MÉDIA & CAMERA ==========
+  image_picker: ^1.1.2
+  camera: ^0.11.0+2
+  mobile_scanner: ^5.2.3
+  photo_view: ^0.15.0
+
+  # ========== SANTÉ ==========
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.0.2
+  translator: ^1.0.0
+  connectivity_plus: ^6.0.5
+  geolocator: ^13.0.1
+  url_launcher: ^6.3.0
+ 
+
+  # ========== TÉLÉMÉDECINE ==========
+  zego_uikit_prebuilt_call: ^4.14.5
+  zego_uikit_signaling_plugin: ^2.6.3
+
+  # ========== DOCUMENTS ==========
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  signature: ^5.5.0
+  qr_flutter: ^4.1.0
+  flutter_app_badger: ^1.5.0
+
+  # ========== PAYMENTS ==========
+  pay: ^2.0.0
+  flutterwave_standard: ^1.0.8
+  # flutter_paystack: Utilisez le fork GitHub ou paystack_flutter
+  # flutter_paystack:
+  #   git:
+  #     url: https://github.com/I-driod/flutter_paystack.git
+  #     ref: master
+
+  # ========== UTILITAIRES ==========
+  uuid: ^4.5.0
+  device_info_plus: ^10.1.2
+  package_info_plus: ^8.0.2
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.0.10+1
+  badges: ^3.1.2
+  pull_to_refresh: ^2.0.0
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+  # ========== CODE GEN ==========
+  build_runner: ^2.4.12
+  json_serializable: ^6.8.0
+  retrofit_generator: ^8.2.1
+  isar_generator: ^3.1.0+1
+  hive_generator: ^2.0.1
+  json_annotation: ^4.9.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+
+  # Police Inter via google_fonts - pas besoin de fichiers locaux

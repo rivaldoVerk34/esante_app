@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base href="$FLUTTER_BASE_HREF">
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="Santé Afrique - Plateforme e-santé">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- CONFIGURATION CRITIQUE POUR GOOGLE SIGN-IN -->
+    <meta name="google-signin-client_id" 
+          content="493397070258-dhe99oqkc50hjm0uuuokbcpivrd2hpb3.apps.googleusercontent.com">
+    <meta name="google-signin-scope" content="profile email">
+    <meta name="google-signin-cookiepolicy" content="single_host_origin">
+    <meta name="google-signin-redirect_uri" content="http://localhost">
+
+    <title>Santé Afrique</title>
+
+    <!-- iOS meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Santé Afrique">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="icons/Icon-192.png">
+    <link rel="apple-touch-startup-image" href="icons/Icon-512.png">
+
+    <!-- Android meta tags -->
+    <meta name="theme-color" content="#2196F3">
+    <meta name="application-name" content="Santé Afrique">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Firebase SDK - Version PLUS RÉCENTE recommandée -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <!-- Retirer temporairement FCM pour le débogage -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-compat.js"></script> -->
+
+    <!-- Initialisation Firebase avec configuration étendue -->
+    <script>
+      // Configuration Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyDdhDFrYfXQQxOvIO8fvu2iZrwcxkQjofY",
+        authDomain: "santeafrique-74afa.firebaseapp.com",
+        projectId: "santeafrique-74afa",
+        storageBucket: "santeafrique-74afa.appspot.com",
+        messagingSenderId: "493397070258",
+        appId: "1:493397070258:web:1dfe382d761896395794ab",
+        measurementId: "G-XSH8D21F29"
+      };
+      
+      // Initialiser Firebase
+      try {
+        firebase.initializeApp(firebaseConfig);
+        console.log('✅ Firebase initialisé avec succès');
+        console.log('Projet:', firebaseConfig.projectId);
+        console.log('Domaine auth:', firebaseConfig.authDomain);
+      } catch (error) {
+        console.error('❌ Erreur initialisation Firebase:', error);
+      }
+
+      // Configuration Google Auth
+      function configureGoogleAuth() {
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          
+          // Ajouter les scopes nécessaires
+          provider.addScope('profile');
+          provider.addScope('email');
+          
+          // Configurer les paramètres
+          provider.setCustomParameters({
+            prompt: 'select_account',
+            login_hint: '',
+            hd: '' // Restreindre à un domaine spécifique si besoin
+          });
+          
+          console.log('✅ Google Auth Provider configuré');
+          return provider;
+        }
+        return null;
+      }
+
+      // Tester la connexion Google
+      window.testGoogleSignIn = function() {
+        const provider = configureGoogleAuth();
+        if (!provider) {
+          console.error('Firebase Auth non disponible');
+          return;
+        }
+        
+        console.log('🔵 Test Google Sign-In...');
+        
+        firebase.auth().signInWithPopup(provider)
+          .then((result) => {
+            console.log('✅ Connexion réussie:', result.user.email);
+            console.log('User:', result.user);
+            alert('Connexion réussie: ' + result.user.email);
+          })
+          .catch((error) => {
+            console.error('❌ Erreur connexion:', error);
+            console.error('Code:', error.code);
+            console.error('Message:', error.message);
+            console.error('Email:', error.email);
+            console.error('Credential:', error.credential);
+            alert('Erreur: ' + error.message);
+          });
+      };
+    </script>
+
+    <!-- Google Platform.js avec callback -->
+    <script src="https://apis.google.com/js/platform.js?onload=initGooglePlatform" async defer></script>
+    
+    <script>
+      // Callback quand Google Platform.js est chargé
+      function initGooglePlatform() {
+        console.log('✅ Google Platform.js chargé');
+        
+        // Initialiser gapi.auth2
+        if (typeof gapi !== 'undefined' && gapi.auth2) {
+          gapi.auth2.init({
+            client_id: '493397070258-dhe99oqkc50hjm0uuuokbcpivrd2hpb3.apps.googleusercontent.com',
+            cookiepolicy: 'single_host_origin',
+            scope: 'profile email',
+            ux_mode: 'popup'
+          }).then(function(auth2) {
+            console.log('✅ Google Auth2 initialisé');
+            console.log('Client ID utilisé:', auth2.getAuthInstance().currentUser.get().getBasicProfile().getId());
+          }).catch(function(error) {
+            console.error('❌ Erreur initialisation Google Auth2:', error);
+            console.error('Détails:', error.details);
+          });
+        } else {
+          console.warn('⚠️ gapi.auth2 non disponible');
+        }
+      }
+
+      // Fonction de test Google Sign-In direct
+      window.testGoogleSignInDirect = function() {
+        if (typeof gapi !== 'undefined' && gapi.auth2) {
+          const auth2 = gapi.auth2.getAuthInstance();
+          if (auth2) {
+            auth2.signIn().then(function(googleUser) {
+              console.log('✅ Google Sign-In direct réussi');
+              console.log('Profile:', googleUser.getBasicProfile());
+              alert('Google Sign-In direct réussi');
+            }).catch(function(error) {
+              console.error('❌ Erreur Google Sign-In direct:', error);
+              alert('Erreur: ' + error.error);
+            });
+          } else {
+            alert('Google Auth2 non initialisé');
+          }
+        } else {
+          alert('Google Platform.js non chargé');
+        }
+      };
+    </script>
+
+    <!-- Service Worker FCM (commenté temporairement pour débogage) -->
+    <!--
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('firebase-messaging-sw.js')
+        .then(function(registration) {
+          console.log('Service Worker FCM enregistré avec succès:', registration);
+        })
+        .catch(function(err) {
+          console.log('Erreur enregistrement Service Worker FCM:', err);
+        });
+      }
+    </script>
+    -->
+
+  </head>
+
+  <body>
+    <!-- Loader -->
+    <div id="loading" style="text-align:center; padding:40px;">
+      <h2>Santé Afrique</h2>
+      <p>Chargement de l'application...</p>
+      
+      <!-- Boutons de test pour débogage -->
+      <div style="margin-top: 20px;">
+        <button onclick="testGoogleSignIn()" style="padding: 10px; margin: 5px; background: #4285f4; color: white; border: none; border-radius: 4px;">
+          🔵 Test Firebase Google Sign-In
+        </button>
+        <button onclick="testGoogleSignInDirect()" style="padding: 10px; margin: 5px; background: #34a853; color: white; border: none; border-radius: 4px;">
+          🟢 Test Google Sign-In Direct
+        </button>
+      </div>
+    </div>
+
+    <!-- Script Flutter -->
+    <script src="flutter_bootstrap.js" async></script>
+
+    <script>
+      // Quand la page est chargée
+      window.addEventListener('load', function () {
+        console.log('=== DÉMARRAGE APPLICATION ===');
+        console.log('URL:', window.location.href);
+        console.log('Origin:', window.location.origin);
+        console.log('User Agent:', navigator.userAgent);
+        
+        // Vérifier les configurations
+        const metaClientId = document.querySelector('meta[name="google-signin-client_id"]');
+        console.log('Meta Client ID:', metaClientId ? metaClientId.content : 'NON TROUVÉ');
+        
+        // Masquer le loader après 3 secondes max
+        setTimeout(function() {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.style.display = 'none';
+          }
+        }, 3000);
+        
+        // Exposer Firebase pour débogage
+        window.firebase = firebase;
+        console.log('Firebase disponible:', typeof firebase !== 'undefined');
+        console.log('Firebase Auth disponible:', typeof firebase.auth !== 'undefined');
+        
+        // Vérifier l'état d'authentification
+        firebase.auth().onAuthStateChanged(function(user) {
+          if (user) {
+            console.log('👤 Utilisateur déjà connecté:', user.email);
+          } else {
+            console.log('👤 Aucun utilisateur connecté');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

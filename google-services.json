@@ -1,0 +1,32 @@
+# Créez le fichier avec le contenu correct
+cat > android/app/google-services.json << 'EOF'
+{
+  "project_info": {
+    "project_number": "493397070258",
+    "project_id": "santeafrique-74afa",
+    "storage_bucket": "santeafrique-74afa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493397070258:android:a6a8a9ac4d5824aa5794ab",
+        "android_client_info": {
+          "package_name": "com.santeafrique.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYpSsSJ6bPSXw02MsRlOStdclcE5X4Gww"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+EOF
